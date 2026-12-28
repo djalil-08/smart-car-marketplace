@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light;
+  --ink: #172a3a;
+  --muted: #71808d;
+  --line: #e6ebef;
+  --paper: #f5f7f8;
+  --teal: #087e83;
+  --teal-dark: #07696d;
+  --mint: #e4f4f1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  height: 76px;
+  padding: 0 max(6vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--teal);
+  color: white;
+  font: 800 14px "Segoe UI", sans-serif;
+}
+.brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
+nav { display: flex; gap: 30px; color: #647481; font-weight: 600; }
+nav a:hover, .text-link:hover { color: var(--teal); }
+
+.page { width: min(1120px, 88vw); margin: 48px auto 72px; }
+.page-heading, .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.page-heading { margin-bottom: 28px; }
+h1, h2 { margin: 0; font-family: "Segoe UI", Arial, sans-serif; letter-spacing: -.035em; }
+h1 { font-size: clamp(26px, 3vw, 36px); }
+h2 { font-size: 20px; }
+.muted { margin: 8px 0 0; color: var(--muted); }
+.eyebrow { margin: 0 0 7px; color: var(--teal); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--teal);
+  color: white;
+  font: 600 13px "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.button:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.metric-card, .panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(24, 43, 58, .025);
+}
+.metric-card { min-height: 148px; padding: 21px; }
+.metric-card.accent { background: var(--teal); border-color: var(--teal); color: white; }
+.metric-label, .metric-note { display: block; }
+.metric-label { color: #7a8792; font-size: 12px; font-weight: 600; }
+.accent .metric-label, .accent .metric-note { color: #d3efeb; }
+.metric-card strong { display: block; margin: 13px 0 5px; font: 800 29px "Segoe UI", sans-serif; letter-spacing: -.04em; }
+.metric-card strong small { font-size: 12px; letter-spacing: 0; }
+.metric-note { color: #9aa5ae; font-size: 11px; }
+
+.panel { overflow: hidden; }
+.panel-heading { padding: 23px 25px 19px; border-bottom: 1px solid var(--line); }
+.text-link, .reset-link { color: var(--teal); font-size: 12px; font-weight: 700; }
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 13px 24px; background: #fbfcfc; color: #8a969f; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+td { padding: 16px 24px; border-top: 1px solid #edf0f2; color: #586976; font-size: 13px; white-space: nowrap; }
+td strong { color: var(--ink); font-weight: 600; }
+.right { text-align: right; }
+.amount { color: var(--ink); font-weight: 700; }
+.empty-state { padding: 48px 24px; color: var(--muted); text-align: center; }
+.empty-state p { margin-bottom: 0; font-size: 13px; }
+
+.count-pill { padding: 8px 13px; border-radius: 999px; background: var(--mint); color: var(--teal-dark); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.filters { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; }
+.filters input, .filters select {
+  height: 44px;
+  border: 1px solid #dfe6e9;
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  font: 13px "Segoe UI", sans-serif;
+  outline: none;
+}
+.filters input { width: 100%; padding: 0 14px 0 38px; }
+.filters select { min-width: 140px; padding: 0 30px 0 12px; }
+.filters input:focus, .filters select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8, 126, 131, .1); }
+.search-field { position: relative; flex: 1; }
+.search-icon { position: absolute; top: 8px; left: 13px; color: #9aa5ae; font-size: 21px; }
+.reset-link { padding: 8px; }
+.subline { display: block; margin-top: 2px; color: #9aa5ae; font-size: 11px; }
+.condition { display: inline-block; padding: 4px 8px; border-radius: 5px; background: #f0f3f5; color: #657581; font-size: 11px; }
+.status { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.status-available { background: #e7f5eb; color: #27834b; }
+.status-reserved { background: #fff4dc; color: #a46c00; }
+.status-sold { background: #edf0f3; color: #667580; }
+footer { display: flex; justify-content: space-between; padding: 20px max(6vw, 24px); border-top: 1px solid var(--line); color: #82909a; font-size: 11px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 850px) {
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .filters { flex-wrap: wrap; }
+  .search-field { flex-basis: 100%; }
+}
+
+@media (max-width: 560px) {
+  .topbar { height: 68px; padding: 0 6vw; }
+  nav { gap: 16px; font-size: 12px; }
+  .page { width: 90vw; margin-top: 30px; }
+  .page-heading { align-items: flex-start; flex-direction: column; }
+  .metrics { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .metric-card { min-height: 130px; padding: 15px; }
+  .metric-card strong { font-size: 24px; }
+  .filters > label:not(.search-field) { flex: 1; }
+  .filters select { width: 100%; min-width: 0; }
+  .filters .button { flex: 1; }
+  th, td { padding-left: 15px; padding-right: 15px; }
+  footer { padding-right: 6vw; padding-left: 6vw; }
+}

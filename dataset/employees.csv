@@ -1,0 +1,7 @@
+employee_id,name,position,phone,email,password_hash
+100,Sofiane Merah,sales,0773650412,emp0@scms.dz,hash_placeholder
+101,Meriem Belkacem,sales,0719009488,emp1@scms.dz,hash_placeholder
+102,Yacine Zerrouki,sales,0796453992,emp2@scms.dz,hash_placeholder
+103,Lina Mansouri,sales,0780680378,emp3@scms.dz,hash_placeholder
+104,Meriem Guedjali,sales,0771243322,emp4@scms.dz,hash_placeholder
+105,Rachid Merah,admin,0799537525,emp5@scms.dz,hash_placeholder
